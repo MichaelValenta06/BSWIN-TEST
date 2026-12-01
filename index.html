@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softwarové inženýrství (H) – Příprava na zkoušku</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <button id="homeBtn" class="brand" aria-label="Domů">
+                <span class="brand-dot"></span>
+                <span>SW Inženýrství (H)</span>
+            </button>
+            <div class="topbar-actions">
+                <button id="themeToggle" class="icon-btn" title="Přepnout motiv" aria-label="Přepnout motiv">🌓</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- MAIN MENU -->
+        <section id="menuView" class="view active">
+            <div class="hero">
+                <h1>Příprava na zkoušku</h1>
+                <p class="subtitle">Kompletní databáze <strong id="totalCountBadge">0</strong> otázek ze všech 13 okruhů.</p>
+            </div>
+
+            <div class="filter-bar">
+                <label for="topicSelect">Okruh otázek:</label>
+                <select id="topicSelect">
+                    <option value="all">Všechny okruhy (1–13)</option>
+                </select>
+            </div>
+
+            <div class="menu-grid">
+                <button class="menu-card primary-card" data-mode="shuffle-mix">
+                    <div class="card-tag">Doporučeno</div>
+                    <h2>Shuffle (Mix)</h2>
+                    <p>Zamíchané otázky kombinující výběr A/B/C/D i doplňování krátké odpovědi.</p>
+                </button>
+
+                <button class="menu-card" data-mode="shuffle-abcd">
+                    <div class="card-tag">Test</div>
+                    <h2>Shuffle (Pouze ABCD)</h2>
+                    <p>Náhodně zamíchané otázky s výběrem ze 4 možností a okamžitou kontrolou.</p>
+                </button>
+
+                <button class="menu-card" data-mode="shuffle-input">
+                    <div class="card-tag">Aktivní vybavování</div>
+                    <h2>Shuffle (Doplňování)</h2>
+                    <p>Zamíchané otázky, kde správnou odpověď doplňuješ napsáním slova nebo pojmu.</p>
+                </button>
+
+                <button class="menu-card" data-mode="all">
+                    <div class="card-tag">Přehled</div>
+                    <h2>All (Všechny otázky)</h2>
+                    <p>Kompletní seznam všech otázek a správných odpovědí s vyhledáváním a filtrem.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="quizView" class="view">
+            <div class="quiz-header">
+                <button id="backFromQuizBtn" class="btn-ghost">← Hlavní menu</button>
+                <div class="quiz-stats">
+                    <span id="quizProgress">1 / 366</span>
+                    <span class="stat-pill success">✓ <span id="scoreCorrect">0</span></span>
+                    <span class="stat-pill danger">✕ <span id="scoreWrong">0</span></span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <article class="question-card">
+                <div class="question-meta">
+                    <span id="questionTopic" class="badge">1. Úvod do softwarového inženýrství</span>
+                    <span id="questionTypeBadge" class="badge outline">ABCD</span>
+                </div>
+
+                <h2 id="questionText" class="question-title">Text otázky...</h2>
+
+                <!-- ABCD OPTIONS -->
+                <div id="abcdContainer" class="options-grid"></div>
+
+                <!-- TEXT INPUT -->
+                <div id="inputContainer" class="input-group hidden">
+                    <input type="text" id="textAnswerInput" placeholder="Napiš správnou odpověď..." autocomplete="off">
+                    <button id="submitTextBtn" class="btn-primary">Ověřit odpověď</button>
+                </div>
+
+                <!-- FEEDBACK -->
+                <div id="feedbackBox" class="feedback hidden">
+                    <div id="feedbackStatus" class="feedback-status"></div>
+                    <div id="feedbackDetail" class="feedback-detail"></div>
+                </div>
+
+                <div class="question-footer">
+                    <button id="nextQuestionBtn" class="btn-primary hidden">Další otázka →</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- SUMMARY VIEW -->
+        <section id="summaryView" class="view">
+            <div class="summary-card">
+                <h2>Test dokončen</h2>
+                <p id="summaryText" class="subtitle"></p>
+                <div class="summary-metrics">
+                    <div class="metric">
+                        <span class="metric-val success-text" id="finalCorrect">0</span>
+                        <span class="metric-label">Správně</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-val danger-text" id="finalWrong">0</span>
+                        <span class="metric-label">Chybně</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-val" id="finalPercent">0 %</span>
+                        <span class="metric-label">Úspěšnost</span>
+                    </div>
+                </div>
+                <div class="summary-actions">
+                    <button id="restartQuizBtn" class="btn-primary">Spustit znovu</button>
+                    <button id="backFromSummaryBtn" class="btn-secondary">Zpět do menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALL QUESTIONS VIEW -->
+        <section id="allView" class="view">
+            <div class="all-header">
+                <button id="backFromAllBtn" class="btn-ghost">← Hlavní menu</button>
+                <h2>Všechny otázky a odpovědi</h2>
+            </div>
+
+            <div class="all-controls">
+                <input type="search" id="searchInput" placeholder="Hledat v otázkách nebo odpovědích...">
+                <select id="allTopicFilter">
+                    <option value="all">Všechny okruhy</option>
+                </select>
+            </div>
+
+            <div id="allListCount" class="list-count"></div>
+            <div id="allQuestionsList" class="all-list"></div>
+        </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
